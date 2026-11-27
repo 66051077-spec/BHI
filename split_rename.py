@@ -15,7 +15,36 @@ import sys
 import shutil
 import platform
 import unicodedata
+import subprocess
+import importlib.util
 from pathlib import Path
+
+
+# ====== ติดตั้ง package ที่ขาดให้อัตโนมัติ (ไม่ต้องใช้ requirements.txt) ======
+REQUIRED_PACKAGES = {
+    # ชื่อตอน import : ชื่อตอน pip install
+    "pypdf": "pypdf>=4.0",
+    "pdf2image": "pdf2image>=1.16",
+    "pytesseract": "pytesseract>=0.3.10",
+    "PIL": "Pillow",
+}
+
+
+def ensure_packages():
+    missing = [pip_name for mod, pip_name in REQUIRED_PACKAGES.items()
+               if importlib.util.find_spec(mod) is None]
+    if not missing:
+        return
+    print(f"กำลังติดตั้ง package ที่ขาด: {', '.join(missing)} ...")
+    try:
+        subprocess.check_call([sys.executable, "-m", "pip", "install", *missing])
+    except subprocess.CalledProcessError:
+        sys.exit("ติดตั้ง package ไม่สำเร็จ — ลองรันเอง: "
+                 f'"{sys.executable}" -m pip install {" ".join(missing)}')
+    importlib.invalidate_caches()
+
+
+ensure_packages()
 
 from pypdf import PdfWriter, PdfReader
 from pdf2image import convert_from_path

@@ -17,7 +17,7 @@
 | Python 3.9 ขึ้นไป | ใช้รันสคริปต์ |
 | Tesseract OCR + ภาษาไทย | ใช้อ่านตัวอักษรจากภาพ |
 | Poppler | ใช้แปลง PDF เป็นภาพ |
-| Python packages ใน `requirements.txt` | `pypdf`, `pdf2image`, `pytesseract`, `Pillow` |
+| Python packages | `pypdf`, `pdf2image`, `pytesseract`, `Pillow` — **สคริปต์ติดตั้งให้เองตอนรันครั้งแรก** |
 
 ---
 
@@ -35,13 +35,14 @@ winget install -e --id oschwartz10612.Poppler
 
 **ภาษาไทยของ Tesseract:** โฟลเดอร์ `tessdata/` ในโปรเจกต์นี้มี `tha.traineddata` อยู่แล้ว สคริปต์จะใช้ไฟล์นี้อัตโนมัติ จึงไม่ต้องลงภาษาไทยเพิ่ม
 
-ติดตั้ง Python packages ใน venv
+สร้าง venv (Python packages จะถูกติดตั้งให้อัตโนมัติตอนรันสคริปต์ครั้งแรก)
 
 ```bat
 cd /d "C:\path\to\SPLIT&RENAME"
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
+
+> ถ้ามีโฟลเดอร์ `.venv` อยู่แล้ว ไม่ต้องสร้างใหม่ (ถ้าสร้างซ้ำจะขึ้น `Permission denied`)
 
 > ต้องใส่ `/d` เมื่อ `cd` ข้ามไดรฟ์ (เช่น จาก `C:` ไป `D:`) ส่วนชื่อโฟลเดอร์ที่มีเครื่องหมาย `&` ต้องอยู่ในเครื่องหมายคำพูดเสมอ
 
@@ -57,11 +58,10 @@ brew install python tesseract tesseract-lang poppler
 
 `tesseract-lang` คือชุดภาษาเพิ่มเติมที่มีภาษาไทยรวมอยู่ด้วย
 
-ติดตั้ง Python packages โดย `cd` เข้าโฟลเดอร์โปรเจกต์ก่อน แล้วรัน
+สร้าง venv โดย `cd` เข้าโฟลเดอร์โปรเจกต์ก่อน แล้วรัน (Python packages จะถูกติดตั้งให้อัตโนมัติตอนรันสคริปต์ครั้งแรก)
 
 ```bash
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
 ```
 
 > บน Mac ต้องใช้ venv แบบข้างบน เพราะ Python ของ Homebrew จะไม่ยอมให้ `pip install` ลงระบบโดยตรง (ขึ้น error `externally-managed-environment`)
