@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.vscode/
+_merged_temp/
+# ผลลัพธ์มี PDF ข้อมูลลูกค้า ห้ามเข้า git
+output*/
+.DS_Store
